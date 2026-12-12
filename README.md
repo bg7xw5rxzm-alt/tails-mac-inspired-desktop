@@ -34,10 +34,42 @@ bash uninstall.sh
 
 The uninstaller restores the saved settings and removes only this project's backup and wallpaper files. If you changed the affected GNOME settings after installation, restoring will replace those values with the values captured at install time.
 
+## Optional frosted-glass panels
+
+The repository includes a small `TailsBlurredPanels` GNOME Shell theme adapted from the MIT-licensed [gnome-panel-blur-theme](https://github.com/michielvha/gnome-panel-blur-theme) project. It adds frosted glass to calendar, notification, quick-settings, and popup menus. It does not add custom mouse cursors, icons, fonts, or Apple assets.
+
+Requirements:
+
+- GNOME's User Themes extension must be installed and recognized by Tails.
+- Tails Persistent Storage must be available at `~/Persistent`.
+- The theme is for GNOME Shell appearance only; test it on a non-sensitive session before relying on it.
+
+Install and remove it separately:
+
+```sh
+bash install-blur.sh
+bash uninstall-blur.sh
+```
+
+The blur installer saves the previous GNOME Shell theme in Persistent Storage and removes the copied theme during uninstall.
+
+## Cursors and icons
+
+This project does not currently copy or replace mouse cursors or icons. Gnomintosh was reviewed but not ported because it requires package installation, clones several repositories, and mixes original assets with third-party fonts and wallpapers.
+
+License-compatible alternatives found during the review:
+
+- [Bibata Cursor](https://github.com/ful1e5/Bibata_Cursor) - GPL-3.0, open-source cursor set
+- [Yaru](https://github.com/ubuntu/yaru) - GPL-3.0, Ubuntu GNOME icon and cursor theme
+- [WhiteSur cursors](https://github.com/vinceliuice/WhiteSur-cursors) - GPL-3.0, macOS-inspired cursor set
+
+WhiteSur is still not copied as a full suite because it includes or expects additional icon/font/theme assets and may contain branding or media beyond the MIT/GPL project code. Cursor support should remain opt-in and should be installed only from a Tails-supported package source.
+
 ## Development checks
 
 ```sh
 bash -n install.sh uninstall.sh
+bash -n install-blur.sh uninstall-blur.sh
 bash tests/test_scripts.sh
 ```
 

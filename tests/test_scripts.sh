@@ -15,6 +15,12 @@ export PATH="$TEST_DIR/bin:$PATH"
 cat > "$TEST_DIR/bin/gsettings" <<'MOCK'
 #!/usr/bin/env bash
 case "$1" in
+  get)
+    printf "'Adwaita'\n"
+    ;;
+  set)
+    printf 'gsettings %s\n' "$*" >> "$TEST_LOG"
+    ;;
   list-schemas)
     printf '%s\n' org.gnome.desktop.interface org.gnome.desktop.wm.preferences \
       org.gnome.desktop.background
@@ -69,6 +75,7 @@ case "$1" in
       exit 0
     fi
     echo dash-to-dock@micxgx.gmail.com
+    echo user-theme@gnome-shell-extensions.gcampax.github.com
     ;;
   enable|disable) exit 0 ;;
   *) exit 1 ;;
@@ -115,5 +122,15 @@ bash "$ROOT/uninstall.sh"
 grep -Fq "dconf write /org/gnome/desktop/wm/preferences/button-layout 'appmenu:minimize,maximize,close'" "$TEST_LOG"
 grep -Fq "dconf reset /org/gnome/desktop/background/picture-uri-dark" "$TEST_LOG"
 grep -Fq "gnome-extensions disable dash-to-dock@micxgx.gmail.com" "$TEST_LOG"
+
+bash "$ROOT/install-blur.sh"
+[[ -d "$HOME/.themes/TailsBlurredPanels" ]]
+[[ -f "$HOME/Persistent/.tails-mac-inspired-desktop-blur/previous-theme" ]]
+grep -Fq "gsettings set org.gnome.shell.extensions.user-theme name TailsBlurredPanels" "$TEST_LOG"
+
+bash "$ROOT/uninstall-blur.sh"
+[[ ! -e "$HOME/.themes/TailsBlurredPanels" ]]
+[[ ! -e "$HOME/Persistent/.tails-mac-inspired-desktop-blur" ]]
+grep -Fq "gsettings set org.gnome.shell.extensions.user-theme name 'Adwaita'" "$TEST_LOG"
 
 printf 'Installer and uninstaller mock tests passed.\n'

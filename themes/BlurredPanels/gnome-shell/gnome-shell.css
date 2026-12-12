@@ -1,0 +1,130 @@
+/* Adapted from:
+ * GNOME Panel Dropdown Blur
+ * Author: Michiel Van Haegenborgh
+ * Source: https://github.com/michielvha/gnome-panel-blur-theme
+ * License: MIT
+ *
+ * Keep this file limited to popup appearance. It does not change Tor,
+ * networking, firewall, authentication, or GNOME Shell security behavior.
+ */
+
+.popup-menu-content {
+    background-color: rgba(28, 28, 30, 0.90) !important;
+    backdrop-filter: saturate(180%) blur(40px) !important;
+    -webkit-backdrop-filter: saturate(180%) blur(40px) !important;
+    border-radius: 16px !important;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5),
+                0 0 0 0.5px rgba(255, 255, 255, 0.12) inset !important;
+}
+
+.popup-menu-boxpointer,
+.popup-menu,
+.datemenu-calendar-column,
+.calendar,
+.calendar-day-base,
+.calendar-day,
+.calendar-day-with-events,
+.calendar-week-number,
+.datemenu-today-button,
+.message-list,
+.message-list-sections,
+.message-list-section,
+.message-list-section-list,
+.quick-settings-grid,
+.quick-settings-system-item > StBoxLayout {
+    background-color: transparent !important;
+}
+
+.calendar-day-base,
+.calendar-day,
+.calendar-day-with-events {
+    box-shadow: none !important;
+}
+
+.calendar-today,
+.calendar-day.calendar-today,
+.calendar-day-base.calendar-today {
+    background-color: #3584e4 !important;
+    border-radius: 999px !important;
+    color: white !important;
+}
+
+.pager-button,
+.calendar .pager-button,
+.calendar-month-header .pager-button {
+    background-color: transparent !important;
+    box-shadow: none !important;
+}
+
+.calendar-month-label,
+.calendar-month-header {
+    background-color: transparent !important;
+}
+
+.message {
+    background-color: rgba(48, 48, 52, 0.88) !important;
+    backdrop-filter: saturate(160%) blur(22px) !important;
+    -webkit-backdrop-filter: saturate(160%) blur(22px) !important;
+    border-radius: 12px !important;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3),
+                0 0 0 0.5px rgba(255, 255, 255, 0.1) inset !important;
+}
+
+.quick-settings {
+    background-color: rgba(32, 32, 35, 0.88) !important;
+    backdrop-filter: saturate(180%) blur(30px) !important;
+    -webkit-backdrop-filter: saturate(180%) blur(30px) !important;
+    border-radius: 16px !important;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5),
+                0 0 0 0.5px rgba(255, 255, 255, 0.12) inset !important;
+}
+
+.quick-toggle,
+.quick-menu-toggle {
+    background-color: rgba(255, 255, 255, 0.12) !important;
+    backdrop-filter: saturate(140%) blur(12px) !important;
+    -webkit-backdrop-filter: saturate(140%) blur(12px) !important;
+}
+
+.quick-toggle:hover,
+.quick-menu-toggle:hover {
+    background-color: rgba(255, 255, 255, 0.16) !important;
+    backdrop-filter: saturate(180%) blur(15px) brightness(1.08) !important;
+}
+
+.quick-toggle-menu {
+    background-color: rgba(32, 32, 35, 0.85) !important;
+    backdrop-filter: saturate(180%) blur(28px) !important;
+    -webkit-backdrop-filter: saturate(180%) blur(28px) !important;
+}
+
+@media (prefers-color-scheme: light) {
+    .popup-menu-content {
+        background-color: rgba(242, 242, 247, 0.85) !important;
+        box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2),
+                    0 0 0 0.5px rgba(0, 0, 0, 0.12) inset !important;
+    }
+
+    .quick-settings,
+    .quick-toggle-menu {
+        background-color: rgba(242, 242, 247, 0.85) !important;
+        box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2),
+                    0 0 0 0.5px rgba(0, 0, 0, 0.12) inset !important;
+    }
+
+    .message {
+        background-color: rgba(255, 255, 255, 0.85) !important;
+    }
+
+    .quick-toggle,
+    .quick-menu-toggle {
+        background-color: rgba(255, 255, 255, 0.55) !important;
+    }
+
+    .calendar-today,
+    .calendar-day.calendar-today,
+    .calendar-day-base.calendar-today {
+        background-color: #3584e4 !important;
+        color: white !important;
+    }
+}
