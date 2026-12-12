@@ -17,4 +17,14 @@ The following projects were reviewed but were not automatically copied into Tail
 - Gnomintosh - MIT, but its installer clones and installs multiple third-party themes, cursors, fonts, and wallpapers and uses distro package workflows. It may include assets with separate terms.
 - macOS Theme for Linux - MIT wrapper, but it uses `sudo`, package-manager operations, and includes official macOS wallpapers/sounds and third-party cursor assets.
 
-No Apple or macOS trademarks, logos, proprietary wallpapers, fonts, sounds, or cursor artwork are intentionally included in this repository.
+## Packaged open-source suite components
+
+The `vendor/` directory contains complete source distributions of these projects:
+
+- WhiteSur GTK theme - MIT
+- WhiteSur icon theme - GPL-3.0
+- WhiteSur cursor theme - GPL-3.0
+
+The `presets/gnomintosh.dconf` file is adapted from Gnomintosh (MIT). Gnomintosh's proprietary-unclear SF Pro font and macOS wallpaper images are not copied. The suite therefore preserves open-source/theme licensing while excluding those known assets.
+
+No Apple or macOS trademarks, logos, proprietary wallpapers, fonts, or sounds are intentionally included in this repository.

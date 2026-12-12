@@ -53,9 +53,26 @@ bash uninstall-blur.sh
 
 The blur installer saves the previous GNOME Shell theme in Persistent Storage and removes the copied theme during uninstall.
 
+## Complete Gnomintosh-style suite
+
+For the full look, `install-suite.sh` installs the packaged open-source WhiteSur GTK theme, WhiteSur icon theme, WhiteSur cursor theme, and the Gnomintosh GNOME `dconf` profile. It is user-level and does not call `sudo`.
+
+```sh
+bash install-suite.sh
+bash uninstall-suite.sh
+```
+
+The suite expects:
+
+- GNOME, Persistent Storage at `~/Persistent`, Dash to Dock, and enough free space in the user account
+- A trusted copy of the packaged upstream repositories
+- The optional Just Perfection settings to be ignored or applied only when that extension/schema is available
+
+The suite intentionally does **not** include Gnomintosh's SF Pro font or official macOS wallpapers. It uses your existing fonts and the existing project wallpaper. Third-party components retain their upstream source and license files.
+
 ## Cursors and icons
 
-This project does not currently copy or replace mouse cursors or icons. Gnomintosh was reviewed but not ported because it requires package installation, clones several repositories, and mixes original assets with third-party fonts and wallpapers.
+The complete suite now packages and optionally enables GPL-3.0 WhiteSur cursors and icons.
 
 License-compatible alternatives found during the review:
 
@@ -70,6 +87,7 @@ WhiteSur is still not copied as a full suite because it includes or expects addi
 ```sh
 bash -n install.sh uninstall.sh
 bash -n install-blur.sh uninstall-blur.sh
+bash -n install-suite.sh uninstall-suite.sh
 bash tests/test_scripts.sh
 ```
 
